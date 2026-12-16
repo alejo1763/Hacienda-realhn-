@@ -1,0 +1,1749 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hacienda Real Honduras | Parrilla, Cortes y Reservaciones • Blvd. Juan Pablo II</title>
+  <style>
+    :root {
+      --bg: #0c0907;
+      --surface: #17110c;
+      --surface-2: #241b14;
+      --text: #fbf6ee;
+      --muted: #d4c2b2;
+      --accent: #b83227;
+      --accent-hover: #96251c;
+      --gold: #e6b85c;
+      --open: #49c47e;
+      --closed: #e05c5c;
+      --border: rgba(251, 246, 238, 0.12);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding-bottom: 94px;
+    }
+
+    /* PANTALLA DE BIENVENIDA / IDIOMA */
+    .splash-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: #0c0907;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      transition: opacity 0.4s ease, visibility 0.4s ease;
+    }
+
+    .splash-screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .splash-logo {
+      width: 205px;
+      height: 205px;
+      object-fit: contain;
+      margin-bottom: 22px;
+      filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.7));
+    }
+
+    .splash-title {
+      font-family: Georgia, serif;
+      font-size: 2.1rem;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: 0.05em;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+    }
+
+    .splash-sub {
+      color: var(--gold);
+      font-size: 0.88rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      font-weight: 700;
+      margin-bottom: 28px;
+    }
+
+    .splash-lang-box {
+      background: var(--surface);
+      border: 1px solid var(--gold);
+      border-radius: 20px;
+      padding: 24px 28px;
+      max-width: 370px;
+      width: 100%;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.7);
+    }
+
+    .splash-lang-box h3 {
+      font-size: 0.86rem;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .splash-btns {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .splash-btn {
+      width: 100%;
+      padding: 13px 20px;
+      border-radius: 999px;
+      border: 1px solid rgba(251, 246, 238, 0.22);
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: all 0.2s ease;
+    }
+
+    .splash-btn:hover {
+      background: var(--gold);
+      color: #120b06;
+      border-color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    /* BARRA DE NAVEGACIÓN */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(12, 9, 7, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .nav-logo {
+      height: 48px;
+      width: 48px;
+      object-fit: contain;
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.5));
+    }
+
+    .brand-meta {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.25;
+    }
+
+    .brand-meta strong {
+      font-family: Georgia, serif;
+      font-size: 1.02rem;
+      letter-spacing: 0.02em;
+    }
+
+    .brand-meta span {
+      font-size: 0.73rem;
+      color: var(--gold);
+      letter-spacing: 0.05em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 0.88rem;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      background: transparent;
+      color: var(--muted);
+      border: none;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .lang-btn.active {
+      background: var(--gold);
+      color: #120b06;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #120b06;
+    }
+
+    .btn-gold:hover {
+      background: #f0c56e;
+    }
+
+    .btn-outline {
+      background: rgba(12, 9, 7, 0.72);
+      border: 1px solid rgba(251, 246, 238, 0.25);
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      background: var(--surface-2);
+    }
+
+    /* HERO */
+    .hero {
+      max-width: 1180px;
+      margin: 24px auto 0;
+      padding: 0 20px;
+    }
+
+    .hero-card {
+      background:
+        linear-gradient(100deg, rgba(12, 9, 7, 0.95) 36%, rgba(12, 9, 7, 0.58) 72%, rgba(12, 9, 7, 0.25) 100%),
+        url("./IMG_2013.jpeg") center/cover no-repeat;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 48px 32px;
+      display: grid;
+      gap: 16px;
+      min-height: 410px;
+      align-content: center;
+    }
+
+    .status-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      background: rgba(24, 18, 14, 0.9);
+      border: 1px solid var(--border);
+    }
+
+    .live-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--open);
+      box-shadow: 0 0 10px var(--open);
+    }
+
+    .live-badge.is-closed .live-dot {
+      background: var(--closed);
+      box-shadow: 0 0 10px var(--closed);
+    }
+
+    .live-badge.is-open {
+      border-color: rgba(73, 196, 126, 0.5);
+      color: #9df0c0;
+    }
+
+    .live-badge.is-closed {
+      border-color: rgba(224, 92, 92, 0.5);
+      color: #ff9c9c;
+    }
+
+    .loc-pill {
+      display: inline-block;
+      background: rgba(230, 184, 92, 0.12);
+      color: var(--gold);
+      border: 1px solid rgba(230, 184, 92, 0.32);
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .hero h1 {
+      font-family: Georgia, serif;
+      font-size: clamp(2rem, 4.5vw, 3.15rem);
+      line-height: 1.1;
+      max-width: 18ch;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.5);
+    }
+
+    .hero p {
+      color: #f3e9dc;
+      max-width: 58ch;
+      font-size: 1rem;
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.6);
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+
+    /* MAIN & SECTIONS */
+    main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 40px 20px;
+      display: grid;
+      gap: 54px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 14px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .section-header h2 {
+      font-family: Georgia, serif;
+      font-size: 1.7rem;
+    }
+
+    .section-header p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    /* AMBIENTES */
+    .ambience-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+      gap: 18px;
+    }
+
+    .ambience-card {
+      position: relative;
+      min-height: 240px;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: flex-end;
+      padding: 20px;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .ambience-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(12, 9, 7, 0.15) 15%, rgba(12, 9, 7, 0.9) 100%);
+    }
+
+    .ambience-content {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      gap: 4px;
+    }
+
+    .ambience-tag {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+      font-weight: 800;
+    }
+
+    .ambience-content h3 {
+      font-size: 1.12rem;
+    }
+
+    .ambience-content p {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    /* BUSCADOR Y CATEGORÍAS */
+    .search-bar {
+      width: 100%;
+      max-width: 320px;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 9px 16px;
+      font-size: 0.88rem;
+    }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
+    }
+
+    .filter-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    /* SECCIONES DEL MENÚ (SIN IMÁGENES DE PLATILLOS) */
+    .menu-category-section {
+      margin-bottom: 34px;
+    }
+
+    .category-title {
+      font-family: Georgia, serif;
+      font-size: 1.45rem;
+      color: var(--gold);
+      border-bottom: 1px solid var(--gold);
+      padding-bottom: 8px;
+      margin-bottom: 18px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .menu-items-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 16px;
+    }
+
+    .menu-item-row {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .item-name {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .item-price {
+      font-weight: 800;
+      color: var(--gold);
+      white-space: nowrap;
+      font-size: 0.96rem;
+    }
+
+    .item-desc {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .item-options {
+      margin-top: 4px;
+    }
+
+    .item-options select {
+      width: 100%;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.82rem;
+    }
+
+    .item-actions {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 6px;
+    }
+
+    .add-btn {
+      background: rgba(230, 184, 92, 0.14);
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .add-btn:hover {
+      background: var(--gold);
+      color: #120b06;
+    }
+
+    /* HORARIOS Y UBICACIÓN */
+    .info-split {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 22px;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      display: grid;
+      gap: 14px;
+      align-content: start;
+    }
+
+    .hours-table {
+      display: grid;
+      gap: 8px;
+      font-size: 0.88rem;
+    }
+
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--surface-2);
+    }
+
+    .hours-row.today-row {
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .chip {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+    }
+
+    /* RESERVACIONES */
+    .reserve-banner {
+      background:
+        linear-gradient(110deg, rgba(12, 9, 7, 0.94) 48%, rgba(12, 9, 7, 0.75) 100%),
+        url("./IMG_2010.jpeg") center/cover no-repeat;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 32px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 24px;
+      align-items: start;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      background: rgba(12, 9, 7, 0.88);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.88rem;
+    }
+
+    .whatsapp-hub {
+      background: rgba(24, 18, 14, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      display: grid;
+      gap: 12px;
+    }
+
+    /* BARRA FLOTANTE Y CARRITO */
+    .floating-bar {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 32px);
+      max-width: 740px;
+      background: #1e150f;
+      border: 1px solid rgba(230, 184, 92, 0.5);
+      border-radius: 999px;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+      z-index: 50;
+    }
+
+    .cart-drawer {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      display: none;
+      justify-content: flex-end;
+      z-index: 60;
+    }
+
+    .cart-drawer.open {
+      display: flex;
+    }
+
+    .cart-panel {
+      width: 100%;
+      max-width: 420px;
+      background: var(--surface);
+      height: 100%;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      overflow-y: auto;
+    }
+
+    .cart-items {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .cart-item {
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.88rem;
+    }
+
+    .qty-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    footer {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 24px 20px 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PANTALLA DE BIENVENIDA / IDIOMA -->
+  <div class="splash-screen" id="splashScreen">
+    <img src="./IMG_2022.jpeg" alt="Hacienda Real Logo" class="splash-logo" />
+    <h1 class="splash-title">Hacienda Real</h1>
+    <h2 class="splash-sub">Honduras • Desde 1994</h2>
+
+    <div class="splash-lang-box">
+      <h3 id="splashPrompt">Seleccione su idioma / Select Language</h3>
+      <div class="splash-btns">
+        <button class="splash-btn" onclick="enterSite('es')">
+          <span>🇪🇸</span> Español (Entrar)
+        </button>
+        <button class="splash-btn" onclick="enterSite('en')">
+          <span>🇺🇸</span> English (Enter)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <header>
+    <div class="nav">
+      <a href="#inicio" class="brand-wrap">
+        <img src="./IMG_2022.jpeg" alt="Logo Hacienda Real" class="nav-logo" />
+        <div class="brand-meta">
+          <strong>Hacienda Real</strong>
+          <span>Blvd. Juan Pablo II • Tegucigalpa</span>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#ambientes" data-i18n="navAmbience">Ambientes</a>
+        <a href="#menu" data-i18n="navMenu">Menú</a>
+        <a href="#horarios" data-i18n="navHours">Horarios e Info</a>
+        <a href="#reservar" data-i18n="navReserve">Reservar</a>
+      </nav>
+
+      <div class="nav-right">
+        <div class="lang-switch" role="group">
+          <button class="lang-btn active" onclick="setLanguage('es')">ES</button>
+          <button class="lang-btn" onclick="setLanguage('en')">EN</button>
+        </div>
+        <a href="#reservar" class="btn btn-gold" data-i18n="reserveNowBtn">Reserva ya</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="inicio">
+    <div class="hero-card">
+      <div class="status-row">
+        <span class="live-badge" id="liveStatusBadge">
+          <span class="live-dot"></span>
+          <span id="liveStatusLabel">Verificando...</span>
+        </span>
+        <span class="loc-pill" data-i18n="heroLoc">Blvd. Juan Pablo II • Cerca de Multiplaza</span>
+      </div>
+
+      <h1 data-i18n="heroTitle">Cortes finos, parrilladas y noches inolvidables en Hacienda Real</h1>
+      <p data-i18n="heroDesc">
+        Disfruta carnes nacionales e importadas USDA, parrilladas, mariscos, entradas y postres en un ambiente cálido
+        con terraza iluminada, salón privado y atención de primera en Tegucigalpa.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#menu" class="btn" data-i18n="heroCtaMenu">Explorar el menú</a>
+        <a href="#reservar" class="btn btn-outline" data-i18n="heroCtaReserve">Reservar por WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <!-- AMBIENTES -->
+    <section id="ambientes">
+      <div class="section-header">
+        <div>
+          <h2 data-i18n="ambienceTitle">Ambientes de Hacienda Real</h2>
+          <p data-i18n="ambienceSub">Espacios pensados para almuerzos ejecutivos, cenas románticas, familias y celebraciones</p>
+        </div>
+      </div>
+
+      <div class="ambience-grid">
+        <article class="ambience-card" style="background-image: url('./IMG_2013.jpeg');">
+          <div class="ambience-content">
+            <span class="ambience-tag" data-i18n="amb1Tag">Terraza & Luces</span>
+            <h3 data-i18n="amb1Title">Terraza Iluminada</h3>
+            <p data-i18n="amb1Desc">Ambiente cálido bajo luces colgantes y vegetación, ideal para tardes y cenas.</p>
+          </div>
+        </article>
+
+        <article class="ambience-card" style="background-image: url('./IMG_2014.jpeg');">
+          <div class="ambience-content">
+            <span class="ambience-tag" data-i18n="amb2Tag">Jardín & Noche</span>
+            <h3 data-i18n="amb2Title">Patio del Gran Árbol</h3>
+            <p data-i18n="amb2Desc">Rodeado de naturaleza y luces nocturnas con música en vivo y excelente ambiente.</p>
+          </div>
+        </article>
+
+        <article class="ambience-card" style="background-image: url('./IMG_2010.jpeg');">
+          <div class="ambience-content">
+            <span class="ambience-tag" data-i18n="amb3Tag">Salón & Eventos</span>
+            <h3 data-i18n="amb3Title">Salón de Ladrillo y Madera</h3>
+            <p data-i18n="amb3Desc">Mesas amplias y climatizadas para reuniones familiares, grupos y eventos especiales.</p>
+          </div>
+        </article>
+
+        <article class="ambience-card" style="background-image: url('./IMG_2015.jpeg');">
+          <div class="ambience-content">
+            <span class="ambience-tag" data-i18n="amb4Tag">Blvd. Juan Pablo II</span>
+            <h3 data-i18n="amb4Title">Entrada Principal</h3>
+            <p data-i18n="amb4Desc">Fácil acceso y estacionamiento amplio en el corazón de Tegucigalpa.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- MENÚ -->
+    <section id="menu">
+      <div class="section-header">
+        <div>
+          <h2 data-i18n="menuTitle">Nuestro Menú</h2>
+          <p data-i18n="menuSub">Precios en Lempiras (L). Selecciona categoría, busca tu platillo o arma tu pedido para WhatsApp</p>
+        </div>
+        <input type="search" id="menuSearch" class="search-bar" placeholder="Buscar..." />
+      </div>
+
+      <div class="filters" id="categoryFilters"></div>
+      <div id="menuCategoriesContainer"></div>
+    </section>
+
+    <!-- HORARIOS -->
+    <section id="horarios">
+      <div class="section-header">
+        <div>
+          <h2 data-i18n="hoursSectionTitle">Horarios e Información</h2>
+          <p id="currentClockLabel">Hora actual en Tegucigalpa: --:--</p>
+        </div>
+      </div>
+
+      <div class="info-split">
+        <div class="panel">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+            <h3 data-i18n="hoursCardTitle">Horarios de Atención</h3>
+            <span class="live-badge" id="panelStatusBadge">
+              <span class="live-dot"></span>
+              <span id="panelStatusLabel">--</span>
+            </span>
+          </div>
+          <div class="hours-table" id="hoursTable"></div>
+        </div>
+
+        <div class="panel">
+          <h3 data-i18n="infoCardTitle">Servicios y Comodidades</h3>
+          <p style="color:var(--muted); font-size:0.88rem;" data-i18n="infoCardDesc">
+            Atención en mesa, terraza, órdenes para llevar y entrega, opciones para familias, grupos y parejas.
+          </p>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;" id="amenitiesChips"></div>
+          <p style="color:var(--gold); font-size:0.85rem; margin-top:8px;" data-i18n="infoLocationNote">
+            Ubicación: Boulevard Juan Pablo II, Tegucigalpa, Honduras (cerca de Multiplaza).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESERVACIÓN -->
+    <section class="reserve-banner" id="reservar">
+      <div>
+        <span class="loc-pill" data-i18n="resBadge">Reserva Ya • WhatsApp Directo</span>
+        <h2 style="font-family: Georgia, serif; font-size: 1.85rem; margin-top: 10px;" data-i18n="resTitle">
+          ¿Quieres reservar o pedir información?
+        </h2>
+        <p style="color: var(--muted); margin-top: 6px; font-size: 0.94rem;" data-i18n="resDesc">
+          Completa los datos de tu visita y envía tu solicitud directamente por WhatsApp para almuerzos, cenas, grupos o celebraciones.
+        </p>
+
+        <div class="form-grid">
+          <label class="field">
+            <span data-i18n="lblName">Nombre</span>
+            <input type="text" id="resName" placeholder="Ej. Carlos Martínez" />
+          </label>
+          <label class="field">
+            <span data-i18n="lblDate">Fecha</span>
+            <input type="date" id="resDate" />
+          </label>
+          <label class="field">
+            <span data-i18n="lblTime">Hora</span>
+            <input type="time" id="resTime" value="19:30" />
+          </label>
+          <label class="field">
+            <span data-i18n="lblGuests">Personas</span>
+            <input type="number" id="resGuests" min="1" max="100" value="4" />
+          </label>
+          <label class="field">
+            <span data-i18n="lblArea">Área / Ocasión</span>
+            <select id="resArea">
+              <option value="Terraza Iluminada">Terraza Iluminada</option>
+              <option value="Salón Principal">Salón Principal</option>
+              <option value="Patio del Gran Árbol">Patio del Gran Árbol</option>
+              <option value="Celebración / Grupo">Celebración / Grupo</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="field" style="margin-top: 12px;">
+          <span data-i18n="lblNotes">Comentarios o solicitud de información</span>
+          <textarea id="resNotes" rows="2" placeholder="Ej. Mesa cerca de la terraza, celebración de cumpleaños..."></textarea>
+        </label>
+
+        <div style="margin-top: 16px;">
+          <button class="btn btn-gold" id="sendReservationWaBtn" data-i18n="sendResBtn">Reserva ya por WhatsApp</button>
+        </div>
+      </div>
+
+      <div class="whatsapp-hub">
+        <h3 data-i18n="hubTitle">Atención y Contacto Directo</h3>
+        <p style="color:var(--muted); font-size:0.88rem;" data-i18n="hubDesc">
+          Escríbenos por WhatsApp para reservar mesa, consultar disponibilidad de grupos o pedir información:
+        </p>
+        <input type="text" id="waNumberInput" placeholder="Número WhatsApp (ej. 50499999999)"
+               style="background:var(--bg); color:var(--text); border:1px solid var(--border); border-radius:10px; padding:10px 12px; font-size:0.88rem;" />
+        <a id="generalInfoWaLink" href="#" target="_blank" rel="noopener" class="btn" data-i18n="infoWaBtn">
+          Solicitar información por WhatsApp
+        </a>
+        <a href="https://www.google.com/maps/search/?api=1&query=Hacienda+Real+Honduras+Boulevard+Juan+Pablo+II+Tegucigalpa"
+           target="_blank" rel="noopener" class="btn btn-outline" data-i18n="mapsBtn">
+          Ver ubicación en Google Maps
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- BARRA FLOTANTE -->
+  <div class="floating-bar">
+    <div>
+      <strong id="barSummary">0 items</strong>
+      <div style="font-size: 0.85rem; color: var(--gold);">
+        <span data-i18n="subtotalLabel">Subtotal estimado</span>: L <span id="barTotal">0.00</span>
+      </div>
+    </div>
+    <button class="btn" id="openCartBottomBtn" data-i18n="viewOrderBtn">Ver pedido</button>
+  </div>
+
+  <!-- CARRITO LATERAL -->
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="cart-panel">
+      <div>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+          <h3 data-i18n="drawerTitle">Tu Pedido</h3>
+          <button class="btn btn-outline" id="closeCartBtn" style="padding:6px 12px;" data-i18n="closeBtn">Cerrar</button>
+        </div>
+        <div class="cart-items" id="cartItemsContainer"></div>
+      </div>
+
+      <div style="border-top:1px solid var(--border); padding-top:14px; display:flex; flex-direction:column; gap:12px;">
+        <label style="font-size:0.86rem; color:var(--muted);">
+          <span data-i18n="orderNotesLabel">Notas del pedido (término, guarniciones, etc.):</span>
+          <textarea id="orderNotes" rows="2" placeholder="Ej. Puyazo término medio, papas fritas..."
+                    style="width:100%; margin-top:6px; background:var(--bg); color:var(--text); border:1px solid var(--border); border-radius:10px; padding:10px; font-size:0.88rem;"></textarea>
+        </label>
+        <div style="display:flex; justify-content:space-between; font-size:1.05rem; font-weight:800;">
+          <span data-i18n="totalLabel">Total estimado:</span>
+          <span style="color:var(--gold);">L <span id="drawerTotal">0.00</span></span>
+        </div>
+        <button class="btn" id="sendOrderWaBtn" style="width:100%;" data-i18n="sendOrderBtn">Enviar pedido por WhatsApp</button>
+      </div>
+    </div>
+  </aside>
+
+  <footer>
+    <div><strong>HACIENDA REAL HONDURAS</strong> • Blvd. Juan Pablo II, Tegucigalpa</div>
+    <div>Cortes finos • Parrilladas • Desde 1994</div>
+  </footer>
+
+  <script>
+    const DEFAULT_WHATSAPP = "";
+
+    const SCHEDULE = {
+      0: { name: { es: "Domingo", en: "Sunday" }, open: "07:00", close: "19:00", label: "7:00 AM – 7:00 PM" },
+      1: { name: { es: "Lunes", en: "Monday" }, open: "11:00", close: "21:00", label: "11:00 AM – 9:00 PM" },
+      2: { name: { es: "Martes", en: "Tuesday" }, open: "11:00", close: "21:00", label: "11:00 AM – 9:00 PM" },
+      3: { name: { es: "Miércoles", en: "Wednesday" }, open: "11:00", close: "21:00", label: "11:00 AM – 9:00 PM" },
+      4: { name: { es: "Jueves", en: "Thursday" }, open: "11:00", close: "21:00", label: "11:00 AM – 9:00 PM" },
+      5: { name: { es: "Viernes", en: "Friday" }, open: "11:00", close: "23:59", label: "11:00 AM – 12:00 AM" },
+      6: { name: { es: "Sábado", en: "Saturday" }, open: "07:00", close: "23:59", label: "7:00 AM – 12:00 AM" }
+    };
+
+    const I18N = {
+      es: {
+        navAmbience: "Ambientes",
+        navMenu: "Menú",
+        navHours: "Horarios e Info",
+        navReserve: "Reservar",
+        reserveNowBtn: "Reserva ya",
+        heroLoc: "Blvd. Juan Pablo II • Cerca de Multiplaza",
+        heroTitle: "Cortes finos, parrilladas y noches inolvidables en Hacienda Real",
+        heroDesc: "Disfruta carnes nacionales e importadas USDA, parrilladas, mariscos, entradas y postres en un ambiente cálido con terraza iluminada, salón y atención de primera en Tegucigalpa.",
+        heroCtaMenu: "Explorar el menú",
+        heroCtaReserve: "Reservar por WhatsApp",
+        ambienceTitle: "Ambientes de Hacienda Real",
+        ambienceSub: "Espacios pensados para almuerzos, cenas, familias y celebraciones",
+        amb1Tag: "Terraza & Luces",
+        amb1Title: "Terraza Iluminada",
+        amb1Desc: "Ambiente cálido bajo luces colgantes y vegetación, ideal para tardes y cenas.",
+        amb2Tag: "Jardín & Noche",
+        amb2Title: "Patio del Gran Árbol",
+        amb2Desc: "Rodeado de naturaleza y luces nocturnas con música en vivo.",
+        amb3Tag: "Salón & Eventos",
+        amb3Title: "Salón de Ladrillo y Madera",
+        amb3Desc: "Mesas amplias para reuniones familiares, grupos y eventos especiales.",
+        amb4Tag: "Blvd. Juan Pablo II",
+        amb4Title: "Entrada Principal",
+        amb4Desc: "Fácil acceso y estacionamiento en Boulevard Juan Pablo II.",
+        menuTitle: "Nuestro Menú",
+        menuSub: "Precios en Lempiras (L). Selecciona categoría, busca tu platillo o arma tu pedido para WhatsApp",
+        hoursSectionTitle: "Horarios e Información",
+        hoursCardTitle: "Horarios de Atención",
+        infoCardTitle: "Servicios y Comodidades",
+        infoCardDesc: "Atención en mesa, terraza, órdenes para llevar y entrega, opciones para familias, grupos y parejas.",
+        infoLocationNote: "Ubicación: Boulevard Juan Pablo II, Tegucigalpa, Honduras (cerca de Multiplaza).",
+        resBadge: "Reserva Ya • WhatsApp Directo",
+        resTitle: "¿Quieres reservar o pedir información?",
+        resDesc: "Completa los datos de tu visita y envía tu solicitud directamente por WhatsApp para almuerzos, cenas, grupos o celebraciones.",
+        lblName: "Nombre",
+        lblDate: "Fecha",
+        lblTime: "Hora",
+        lblGuests: "Personas",
+        lblArea: "Área / Ocasión",
+        lblNotes: "Comentarios o solicitud de información",
+        sendResBtn: "Reserva ya por WhatsApp",
+        hubTitle: "Atención y Contacto Directo",
+        hubDesc: "Escríbenos por WhatsApp para reservar mesa, consultar disponibilidad de grupos o pedir información:",
+        infoWaBtn: "Solicitar información por WhatsApp",
+        mapsBtn: "Ver ubicación en Google Maps",
+        subtotalLabel: "Subtotal estimado",
+        viewOrderBtn: "Ver pedido",
+        drawerTitle: "Tu Pedido",
+        closeBtn: "Cerrar",
+        orderNotesLabel: "Notas del pedido (término, guarniciones, etc.):",
+        totalLabel: "Total estimado:",
+        sendOrderBtn: "Enviar pedido por WhatsApp",
+        openNow: "ABIERTO AHORA",
+        closedNow: "CERRADO ACTUALMENTE",
+        addBtn: "Agregar",
+        allCat: "Todos"
+      },
+      en: {
+        navAmbience: "Spaces",
+        navMenu: "Menu",
+        navHours: "Hours & Info",
+        navReserve: "Reserve",
+        reserveNowBtn: "Book Now",
+        heroLoc: "Blvd. Juan Pablo II • Near Multiplaza",
+        heroTitle: "Prime cuts, grills and unforgettable nights at Hacienda Real",
+        heroDesc: "Enjoy national and USDA imported steaks, mixed grills, seafood, starters and desserts in a warm setting with a lit terrace and great atmosphere in Tegucigalpa.",
+        heroCtaMenu: "Explore the Menu",
+        heroCtaReserve: "Book via WhatsApp",
+        ambienceTitle: "Hacienda Real Spaces",
+        ambienceSub: "Settings designed for lunches, dinners, families and celebrations",
+        amb1Tag: "Terrace & Lights",
+        amb1Title: "Lit Terrace",
+        amb1Desc: "Warm atmosphere under string lights and greenery, ideal for evenings and dinner.",
+        amb2Tag: "Garden & Night",
+        amb2Title: "Grand Tree Courtyard",
+        amb2Desc: "Surrounded by nature and night lighting with live music.",
+        amb3Tag: "Dining Room & Events",
+        amb3Title: "Brick & Wood Hall",
+        amb3Desc: "Spacious tables for family gatherings, groups and special occasions.",
+        amb4Tag: "Blvd. Juan Pablo II",
+        amb4Title: "Main Entrance",
+        amb4Desc: "Easy access and parking on Boulevard Juan Pablo II.",
+        menuTitle: "Our Menu",
+        menuSub: "Prices in Lempiras (L). Select category, search dishes or build your WhatsApp order",
+        hoursSectionTitle: "Opening Hours & Info",
+        hoursCardTitle: "Opening Hours",
+        infoCardTitle: "Services & Amenities",
+        infoCardDesc: "Dine-in, terrace, takeout and delivery, with options for families, groups, couples and business guests.",
+        infoLocationNote: "Location: Boulevard Juan Pablo II, Tegucigalpa, Honduras (near Multiplaza).",
+        resBadge: "Book Now • Direct WhatsApp",
+        resTitle: "Want to book a table or request info?",
+        resDesc: "Enter your visit details and send your request directly via WhatsApp for lunch, dinner, groups or events.",
+        lblName: "Name",
+        lblDate: "Date",
+        lblTime: "Time",
+        lblGuests: "Guests",
+        lblArea: "Area / Occasion",
+        lblNotes: "Notes or information request",
+        sendResBtn: "Book Now via WhatsApp",
+        hubTitle: "Direct Contact & Info",
+        hubDesc: "Message us on WhatsApp to reserve a table, check group availability or ask for info:",
+        infoWaBtn: "Request Info via WhatsApp",
+        mapsBtn: "Open in Google Maps",
+        subtotalLabel: "Estimated subtotal",
+        viewOrderBtn: "View Order",
+        drawerTitle: "Your Order",
+        closeBtn: "Close",
+        orderNotesLabel: "Order notes (doneness, sides, etc.):",
+        totalLabel: "Estimated total:",
+        sendOrderBtn: "Send Order via WhatsApp",
+        openNow: "OPEN NOW",
+        closedNow: "CLOSED NOW",
+        addBtn: "Add",
+        allCat: "All"
+      }
+    };
+
+    const MENU_DATA = [
+      {
+        catEs: "Ensaladas", catEn: "Salads",
+        items: [
+          { id: "ens-aguacate", name: { es: "Ensalada de Aguacate", en: "Avocado Salad" }, price: 314.95, desc: { es: "Fresca ensalada con aguacate, vegetales seleccionados y aderezo de la casa.", en: "Fresh avocado salad with selected garden vegetables and house dressing." } },
+          { id: "ens-mixta", name: { es: "Ensalada Mixta", en: "Mixed House Salad" }, price: 244.95, desc: { es: "Lechugas variadas, tomate, cebolla, pepino y aderezo.", en: "Mixed greens, tomato, onion, cucumber and dressing." } },
+          { id: "ens-palmito", name: { es: "Ensalada de Palmito con Aguacate", en: "Palm Hearts & Avocado Salad" }, price: 364.95, desc: { es: "Palmitos tiernos con aguacate y vinagreta especial.", en: "Tender hearts of palm with avocado and special vinaigrette." } },
+          { id: "ens-chef", name: { es: "Ensalada del Chef", en: "Chef's Special Salad" }, price: 362.95, desc: { es: "Combinación especial del chef con ingredientes frescos de temporada.", en: "Chef's special combination with fresh seasonal ingredients." } },
+          { id: "ens-cesar", name: { es: "Ensalada César", en: "Classic Caesar Salad" }, price: 229.95, desc: { es: "Lechuga romana, crotones, queso parmesano y aderezo César.", en: "Romaine lettuce, croutons, parmesan cheese and Caesar dressing." } },
+          { id: "ens-cesar-pollo", name: { es: "Ensalada César con Pollo", en: "Chicken Caesar Salad" }, price: 369.55, desc: { es: "Nuestra ensalada César clásica acompañada de pechuga de pollo a la parrilla.", en: "Our classic Caesar salad topped with grilled chicken breast." } },
+          { id: "plato-vegetariano", name: { es: "Plato Vegetariano", en: "Vegetarian Platter" }, price: 449.95, desc: { es: "Selección de vegetales asados y guarniciones de la casa.", en: "Assorted grilled vegetables and traditional house sides." } }
+        ]
+      },
+      {
+        catEs: "Ceviches", catEn: "Ceviches",
+        items: [
+          { id: "cev-camaron", name: { es: "Ceviche de Camarón", en: "Shrimp Ceviche" }, price: 379.95, desc: { es: "Camarones frescos marinados en jugo de limón con cilantro, cebolla y especias.", en: "Fresh shrimp marinated in lime juice with cilantro, onion and spices." } },
+          { id: "cev-pescado", name: { es: "Ceviche de Pescado", en: "Fish Ceviche" }, price: 379.95, desc: { es: "Filete de pescado fresco cortado en cubos, marinado al limón.", en: "Fresh diced fish marinated in citrus juice with traditional seasonings." } },
+          { id: "cev-calamar", name: { es: "Ceviche de Calamar", en: "Squid Ceviche" }, price: 379.95, desc: { es: "Calamares tiernos marinados en limón con hierbas frescas.", en: "Tender squid marinated in lime with fresh herbs." } },
+          { id: "cev-mixto", name: { es: "Ceviche Mixto", en: "Mixed Seafood Ceviche" }, price: 379.95, desc: { es: "Combinación de camarón, pescado y calamar marinado al limón.", en: "Combination of shrimp, fish and squid marinated in citrus juices." } }
+        ]
+      },
+      {
+        catEs: "Carnes Nacionales", catEn: "National Steaks",
+        items: [
+          {
+            id: "filete-perez", name: { es: "Filete Pérez", en: "Perez Tenderloin Steak" }, price: 599.95,
+            desc: { es: "Suave filete nacional de res a la parrilla.", en: "Tender grilled national beef tenderloin steak." },
+            options: [
+              { label: "6 oz (L 599.95)", price: 599.95 },
+              { label: "12 oz (L 729.95)", price: 729.95 }
+            ]
+          },
+          {
+            id: "filete-real", name: { es: "Filete Real", en: "Real Tenderloin Steak" }, price: 599.95,
+            desc: { es: "Corte selecto de filete nacional preparado a las brasas.", en: "Select national beef tenderloin grilled on open coals." },
+            options: [
+              { label: "6 oz (L 599.95)", price: 599.95 },
+              { label: "12 oz (L 729.95)", price: 729.95 }
+            ]
+          },
+          { id: "filet-mignon", name: { es: "Filet Mignon", en: "Filet Mignon" }, price: 749.95, desc: { es: "Filete envuelto en tocino, asado a la parrilla con término al gusto.", en: "Tenderloin wrapped in bacon, grilled to your preferred doneness." } },
+          { id: "pincho-res", name: { es: "Pincho de Res", en: "Beef Skewer" }, price: 539.95, desc: { es: "Brocheta de carne de res nacional con vegetales asados.", en: "National beef skewer grilled with seasonal vegetables." } },
+          { id: "pincho-mixto", name: { es: "Pincho Mixto de Filete de Res y Camarones", en: "Beef & Shrimp Mixed Skewer" }, price: 694.95, desc: { es: "Brocheta mixta de tierno filete de res y camarones a las brasas.", en: "Mixed skewer with tender beef tenderloin and grilled shrimp." } },
+          { id: "plato-tipico", name: { es: "Plato Típico", en: "Traditional Honduran Platter" }, price: 659.95, desc: { es: "Filete de res, chorizo, frijoles, aguacate, plátano y arroz.", en: "Beef steak, chorizo sausage, beans, avocado, plantain and rice." } }
+        ]
+      },
+      {
+        catEs: "Carnes Importadas", catEn: "Imported Steaks",
+        items: [
+          {
+            id: "puyazo-usda", name: { es: "Puyazo USDA", en: "USDA Puyazo (Picanha)" }, price: 599.95,
+            desc: { es: "Corte importado USDA con excelente marmoleo y sabor.", en: "Premium USDA imported cut with excellent marbling and flavor." },
+            options: [
+              { label: "6 oz (L 599.95)", price: 599.95 },
+              { label: "12 oz (L 839.95)", price: 839.95 }
+            ]
+          },
+          {
+            id: "entrana-usda", name: { es: "Entraña USDA", en: "USDA Skirt Steak" }, price: 949.95,
+            desc: { es: "Jugosa entraña importada USDA asada a las brasas.", en: "Juicy USDA imported skirt steak grilled on open coals." },
+            options: [
+              { label: "8 oz (L 949.95)", price: 949.95 },
+              { label: "14 oz (L 1,289.95)", price: 1289.95 }
+            ]
+          },
+          { id: "vacio-usda", name: { es: "Vacío 14 oz USDA", en: "USDA Flank / Vacio 14 oz" }, price: 799.95, desc: { es: "Corte de vacío importado USDA de 14 oz, jugoso y tierno.", en: "USDA imported 14 oz flank steak, tender and deeply flavorful." } },
+          { id: "ribeye-usda", name: { es: "Rib Eye 16 oz USDA", en: "USDA Rib Eye 16 oz" }, price: 1119.95, desc: { es: "Corte Rib Eye de 16 oz importado USDA de gran suavidad.", en: "USDA imported 16 oz Rib Eye steak, highly marbled and tender." } },
+          { id: "newyork-usda", name: { es: "New York 16 oz USDA", en: "USDA New York Strip 16 oz" }, price: 979.95, desc: { es: "Corte New York importado USDA de 16 oz preparado al término deseado.", en: "USDA imported 16 oz New York strip steak, grilled to order." } },
+          { id: "asado-tira", name: { es: "Asado de Tira con Hueso 16 oz USDA", en: "USDA Bone-In Short Rib 16 oz" }, price: 849.95, desc: { es: "Costilla de res con hueso importada USDA asada a fuego lento.", en: "Bone-in USDA imported short rib slowly grilled to perfection." } }
+        ]
+      },
+      {
+        catEs: "Parrilladas", catEn: "Mixed Grills",
+        items: [
+          {
+            id: "parrillada-estandar", name: { es: "Parrillada Estándar", en: "Standard Mixed Grill" }, price: 1499.95,
+            desc: { es: "Filete de res, puyazo, chorizo real, chorizo sureño y pollo.", en: "Beef steak, puyazo, chorizo real, southern chorizo and chicken." },
+            options: [
+              { label: "2 personas (L 1,499.95)", price: 1499.95 },
+              { label: "3 personas (L 2,099.95)", price: 2099.95 }
+            ]
+          },
+          {
+            id: "parrillada-real", name: { es: "Parrillada Real", en: "Real Mixed Grill" }, price: 2369.95,
+            desc: { es: "Entraña, puyazo, vacío, chorizo real.", en: "Skirt steak, puyazo, flank steak and artisan chorizo." },
+            options: [
+              { label: "2 personas (L 2,369.95)", price: 2369.95 },
+              { label: "4 personas (L 3,399.95)", price: 3399.95 }
+            ]
+          },
+          {
+            id: "parrillada-mariscos", name: { es: "Parrillada de Mariscos", en: "Seafood Mixed Grill" }, price: 1704.95,
+            desc: { es: "Camarones, cola de langosta, mejillones, calamares, salmón o corvina.", en: "Shrimp, lobster tail, mussels, calamari, salmon or corvina." },
+            options: [
+              { label: "2 personas (L 1,704.95)", price: 1704.95 },
+              { label: "3 personas (L 2,189.95)", price: 2189.95 }
+            ]
+          }
+        ]
+      },
+      {
+        catEs: "Platos Mixtos", catEn: "Mixed Platters",
+        items: [
+          { id: "mixto-res-camarones", name: { es: "Filete de Res y Camarones", en: "Beef Tenderloin & Shrimp" }, price: 819.95, desc: { es: "Tierno filete de res nacional acompañado de camarones a la parrilla.", en: "Tender national beef steak paired with grilled shrimp." } },
+          { id: "mixto-entrana-res", name: { es: "Entraña y Filete de Res", en: "Skirt Steak & Beef Tenderloin" }, price: 1079.95, desc: { es: "Combinación premium de entraña USDA y filete nacional.", en: "Premium pairing of USDA skirt steak and national beef tenderloin." } },
+          { id: "mixto-puyazo-res", name: { es: "Puyazo y Filete de Res", en: "Puyazo & Beef Tenderloin" }, price: 787.55, desc: { es: "Corte puyazo y filete nacional de res a las brasas.", en: "Puyazo cut and national beef tenderloin grilled on open fire." } },
+          { id: "mixto-entrana-camarones", name: { es: "Entraña y Camarones", en: "Skirt Steak & Shrimp" }, price: 1099.95, desc: { es: "Entraña importada USDA y camarones gigantes a la parrilla.", en: "USDA imported skirt steak and jumbo grilled shrimp." } },
+          { id: "mixto-ribs-res", name: { es: "Baby Back Ribs y Filete de Res", en: "Baby Back Ribs & Beef Tenderloin" }, price: 845.95, desc: { es: "Costillitas baby back en salsa de la casa con filete de res.", en: "Baby back ribs in house sauce served with beef tenderloin." } },
+          { id: "mixto-salmon-res", name: { es: "Salmón y Filete de Res", en: "Salmon & Beef Tenderloin" }, price: 789.95, desc: { es: "Filete de salmón fresco a la parrilla con filete de res nacional.", en: "Fresh grilled salmon fillet paired with national beef tenderloin." } }
+        ]
+      },
+      {
+        catEs: "De la Granja a la Parrilla", catEn: "From the Farm to the Grill",
+        items: [
+          { id: "chorizo-real", name: { es: "Chorizo Real", en: "Chorizo Real Sausage" }, price: 364.95, desc: { es: "Chorizo artesanal de la casa asado a la parrilla con guarniciones.", en: "Artisan house chorizo sausage grilled on open fire with sides." } },
+          { id: "chorizo-sureno", name: { es: "Chorizo Sureño", en: "Southern Chorizo Sausage" }, price: 364.95, desc: { es: "Chorizo tradicional estilo sureño asado a las brasas.", en: "Traditional southern-style chorizo sausage grilled over coals." } },
+          { id: "lomito-cerdo", name: { es: "Lomito de Cerdo", en: "Pork Tenderloin" }, price: 435.55, desc: { es: "Suave lomito de cerdo marinado y asado al carbón.", en: "Tender marinated pork tenderloin grilled over open coals." } },
+          { id: "baby-back-half", name: { es: "Baby Back Ribs 1/2 Porción", en: "Baby Back Ribs Half Portion" }, price: 610.95, desc: { es: "Media porción de costillas de cerdo en salsa barbacoa de la casa.", en: "Half portion of tender pork ribs basted in house barbecue sauce." } },
+          { id: "baby-back-full", name: { es: "Baby Back Ribs Porción Completa", en: "Baby Back Ribs Full Portion" }, price: 994.95, desc: { es: "Costillas de cerdo completas en salsa barbacoa glaseada.", en: "Full portion of tender pork ribs in rich glazed barbecue sauce." } },
+          { id: "pollo-brasas", name: { es: "Pollo a las Brasas", en: "Chargrilled Chicken" }, price: 395.95, desc: { es: "Medio pollo marinado con hierbas asado lentamente a las brasas.", en: "Half herb-marinated chicken slowly roasted over hot coals." } },
+          { id: "filete-pollo", name: { es: "Filete de Pollo", en: "Chicken Breast Fillet" }, price: 474.95, desc: { es: "Pechuga de pollo a la parrilla, jugosa y sazonada.", en: "Grilled tender chicken breast fillet, seasoned with house spices." } }
+        ]
+      },
+      {
+        catEs: "Entradas Calientes", catEn: "Hot Appetizers",
+        items: [
+          { id: "maleta-frijoles", name: { es: "Maleta de Frijoles", en: "Beans Maleta" }, price: 189.95, desc: { es: "Frijoles tradicionales preparados con queso, crema y acompañamiento.", en: "Traditional warm beans prepared with local cheese, cream and chips." } },
+          { id: "cebollitas-brasas", name: { es: "Cebollitas a las Brasas", en: "Grilled Green Onions" }, price: 209.95, desc: { es: "Cebollitas tiernas asadas a las brasas con sazón de la casa.", en: "Tender spring onions grilled over open flame with house seasoning." } },
+          { id: "frijol-guacamole", name: { es: "Frijol y Guacamole", en: "Beans & Guacamole" }, price: 219.95, desc: { es: "Combinación de frijoles refritos y guacamole fresco.", en: "Combination of savory refried beans and fresh guacamole." } },
+          { id: "queso-fundido", name: { es: "Queso Fundido", en: "Melted Cheese" }, price: 234.95, desc: { es: "Queso derretido caliente servido con tortillas de maíz.", en: "Hot melted cheese served with fresh corn tortillas." } },
+          { id: "queso-chorizo", name: { es: "Queso Fundido con Chorizo o Champiñón", en: "Melted Cheese with Chorizo or Mushroom" }, price: 274.95, desc: { es: "Queso derretido acompañado de chorizo de la casa o champiñones.", en: "Melted cheese topped with house chorizo or sautéed mushrooms." } },
+          { id: "anafre-mixto", name: { es: "Anafre con Frijol, Queso y Chorizo", en: "Anafre Beans, Cheese & Chorizo" }, price: 318.95, desc: { es: "Anafre tradicional hondureño de barro con frijoles, queso y chorizo.", en: "Traditional Honduran clay pot dip with refried beans, cheese and chorizo." } }
+        ]
+      },
+      {
+        catEs: "Entradas Frías", catEn: "Cold Appetizers",
+        items: [
+          { id: "guac-real", name: { es: "Guacamole Real", en: "Real Guacamole" }, price: 264.95, desc: { es: "Aguacate fresco preparado al momento con tomate, cebolla y cilantro.", en: "Freshly prepared avocado dip with tomato, onion, cilantro and chips." } },
+          { id: "carpaccio-res", name: { es: "Carpaccio de Filete de Res", en: "Beef Tenderloin Carpaccio" }, price: 429.95, desc: { es: "Láminas finas de filete de res con alcaparras, queso y aceite de oliva.", en: "Thinly sliced raw beef tenderloin with capers, cheese and olive oil." } },
+          { id: "carpaccio-salmon", name: { es: "Carpaccio de Salmón", en: "Salmon Carpaccio" }, price: 427.95, desc: { es: "Salmón fresco en cortes finos sazonado con alcaparras y limón.", en: "Thinly sliced fresh salmon seasoned with capers, herbs and lemon." } }
+        ]
+      },
+      {
+        catEs: "Sopas", catEn: "Soups",
+        items: [
+          { id: "sopa-consome", name: { es: "Consomé Real", en: "Consome Real" }, price: 174.95, desc: { es: "Consomé de res concentrado con hierbas finas.", en: "Rich concentrated beef broth infused with fine garden herbs." } },
+          { id: "sopa-tlalpeno", name: { es: "Caldo Tlalpeño", en: "Caldo Tlalpeño Soup" }, price: 199.95, desc: { es: "Caldo de pollo con verduras, garbanzos, chipotle y aguacate.", en: "Traditional chicken broth with vegetables, chickpeas, chipotle and avocado." } },
+          { id: "sopa-tortilla", name: { es: "Sopa de Tortilla", en: "Tortilla Soup" }, price: 219.95, desc: { es: "Sopa de tomate con tiras de tortilla, queso, aguacate y crema.", en: "Classic tomato broth with tortilla strips, cheese, avocado and cream." } },
+          { id: "sopa-marinera", name: { es: "Sopa Marinera", en: "Seafood Soup" }, price: 529.95, desc: { es: "Sopa tradicional de mariscos frescos de temporada.", en: "Rich traditional seafood soup with fresh catches and seasonings." } }
+        ]
+      },
+      {
+        catEs: "Del Mar a la Parrilla", catEn: "From the Sea to the Grill",
+        items: [
+          { id: "mar-corvina", name: { es: "Corvina (Al Vapor / A la Parrilla / Empanizado)", en: "Corvina (Steamed / Grilled / Breaded)" }, price: 679.95, desc: { es: "Filete de corvina fresca preparado al gusto con guarniciones.", en: "Fresh corvina fillet cooked to your preference with house sides." } },
+          { id: "mar-salmon", name: { es: "Salmón a la Parrilla", en: "Grilled Salmon" }, price: 799.95, desc: { es: "Filete de salmón fresco a las brasas con hierbas aromáticas.", en: "Fresh salmon fillet grilled over open flame with aromatic herbs." } },
+          { id: "mar-camarones", name: { es: "Camarones", en: "Jumbo Shrimp" }, price: 739.95, desc: { es: "Camarones gigantes asados o al ajillo con acompañamientos.", en: "Jumbo shrimp grilled or sautéed in garlic sauce with sides." } },
+          { id: "mar-langosta", name: { es: "Cola de Langosta (Al Ajillo / Empanizada / Parrilla)", en: "Lobster Tail (Garlic / Breaded / Grilled)" }, price: 984.95, desc: { es: "Cola de langosta fresca preparada a su elección según disponibilidad.", en: "Fresh lobster tail prepared to your style, subject to availability." } }
+        ]
+      },
+      {
+        catEs: "Tacos y Fajitas", catEn: "Tacos & Fajitas",
+        items: [
+          { id: "tacos-res-pollo", name: { es: "Tacos de Res, Pollo o Mixtos", en: "Beef, Chicken or Mixed Tacos" }, price: 324.95, desc: { es: "Tres tacos tradicionales servidos con cebollitas y salsas.", en: "Three traditional tacos served with grilled spring onions and salsas." } },
+          { id: "fajitas-res-pollo", name: { es: "Fajitas de Res, Pollo o Mixtas", en: "Beef, Chicken or Mixed Fajitas" }, price: 429.95, desc: { es: "Fajitas salteadas con chiles y cebolla, servidas calientes.", en: "Sizzling fajitas with peppers and onions, served hot." } },
+          { id: "tacos-entrana", name: { es: "Tacos de Entraña", en: "Skirt Steak Tacos" }, price: 499.95, desc: { es: "Tacos de entraña importada USDA con acompañamientos frescos.", en: "Tacos featuring grilled USDA imported skirt steak and fresh toppings." } }
+        ]
+      },
+      {
+        catEs: "Menú Infantil", catEn: "Kids' Menu",
+        items: [
+          { id: "kids-pechuga", name: { es: "Pechuga de Pollo Empanizada o A la Parrilla", en: "Breaded or Grilled Chicken Breast" }, price: 339.95, desc: { es: "Porción infantil acompañada de papas fritas.", en: "Kid-sized portion of chicken served with french fries." } },
+          { id: "kids-dedos", name: { es: "Dedos de Pollo Empanizados", en: "Chicken Tenders" }, price: 339.95, desc: { es: "Tiras de pollo crujientes con papas fritas.", en: "Crispy chicken tenders served with french fries." } },
+          { id: "kids-filete", name: { es: "Filete de Res Infantil", en: "Kid's Beef Steak" }, price: 369.95, desc: { es: "Tierno corte nacional de res adaptado para niños con papas.", en: "Tender national beef cut sized for kids, served with fries." } }
+        ]
+      },
+      {
+        catEs: "Postres", catEn: "Desserts",
+        items: [
+          { id: "postre-helado", name: { es: "Helado de Sabores", en: "Flavored Ice Cream" }, price: 109.95, desc: { es: "Copas de helado artesanal de variados sabores.", en: "Scoops of artisan ice cream in assorted flavors." } },
+          { id: "postre-flan", name: { es: "Flan de la Hacienda", en: "Hacienda Custard Flan" }, price: 99.95, desc: { es: "Tradicional flan cremoso de leche condensada con caramelo.", en: "Traditional rich creamy caramel custard flan." } },
+          { id: "postre-pie-limon", name: { es: "Pie de Limón", en: "Lemon Meringue Pie" }, price: 209.95, desc: { es: "Tarta de limón con merengue dorado.", en: "Tangy lemon pie topped with golden meringue." } },
+          { id: "postre-pie-queso", name: { es: "Pie de Queso", en: "Cheesecake" }, price: 209.95, desc: { es: "Pastel cremoso de queso sobre base de galleta.", en: "Creamy classic cheesecake on a biscuit crust." } },
+          { id: "postre-tiramisu", name: { es: "Tiramisú", en: "Tiramisu" }, price: 204.95, desc: { es: "Postre italiano con café, mascarpone y cacao.", en: "Italian coffee-soaked ladyfinger dessert with mascarpone." } },
+          { id: "postre-rosquillas", name: { es: "Rosquillas en Miel", en: "Rosquillas in Honey" }, price: 99.95, desc: { es: "Rosquillas tradicionales de maíz cocidas en miel de panela.", en: "Traditional corn rosquillas simmered in sweet panela honey." } }
+        ]
+      },
+      {
+        catEs: "Refrescos y Bebidas", catEn: "Drinks & Coffee",
+        items: [
+          { id: "beb-limonada", name: { es: "Limonada / Naranjada / Té Frío", en: "Lemonade / Orangeade / Iced Tea" }, price: 89.95, desc: { es: "Bebidas naturales preparadas al instante.", en: "Natural freshly prepared beverages." } },
+          { id: "beb-horchata", name: { es: "Horchata / Jamaica / Fruit Punch", en: "Horchata / Hibiscus / Fruit Punch" }, price: 98.95, desc: { es: "Refrescos tradicionales de la casa.", en: "Traditional house refreshing drinks." } },
+          { id: "beb-gaseosa", name: { es: "Gaseosas Normales / Light", en: "Soft Drinks / Sodas" }, price: 69.95, desc: { es: "Variedad de refrescos embotellados.", en: "Assorted carbonated soft drinks." } },
+          { id: "beb-americano", name: { es: "Café Americano", en: "Americano Coffee" }, price: 69.95, desc: { es: "Café negro de altura recién elaborado.", en: "Freshly brewed high-altitude black coffee." } },
+          { id: "beb-cappuccino", name: { es: "Café Cappuccino", en: "Cappuccino" }, price: 74.95, desc: { es: "Café expreso con leche espumada.", en: "Espresso with hot frothed milk." } }
+        ]
+      },
+      {
+        catEs: "Cervezas", catEn: "Beers",
+        items: [
+          { id: "cerveza-nacional", name: { es: "Cervezas Nacionales (Salva Vida, Imperial)", en: "National Beers" }, price: 79.95, desc: { es: "Bebidas nacionales heladas.", en: "Cold Honduran national beers." } },
+          { id: "cerveza-barena", name: { es: "Barena", en: "Barena Beer" }, price: 84.95, desc: { es: "Cerveza clara y refrescante.", en: "Crisp and refreshing clear beer." } },
+          { id: "cerveza-extranjera", name: { es: "Cervezas Extranjeras", en: "Imported Beers" }, price: 99.95, desc: { es: "Selección de cervezas importadas.", en: "Selected imported beers." } }
+        ]
+      },
+      {
+        catEs: "Guarniciones", catEn: "Side Dishes",
+        items: [
+          { id: "guar-papa-asada", name: { es: "Papa Asada / Puré de Papas / Papas Fritas", en: "Baked Potato / Mashed / French Fries" }, price: 95.00, desc: { es: "Acompañamientos clásicos de papa.", en: "Classic potato side dishes." } },
+          { id: "guar-vegetales", name: { es: "Vegetales al Vapor / Elote / Elote Desgranado", en: "Steamed Vegetables / Corn / Loose Corn" }, price: 95.00, desc: { es: "Vegetales frescos preparados al momento.", en: "Fresh garden sides cooked to order." } },
+          { id: "guar-ens-mixta", name: { es: "Ensalada Mixta / Arroz / Frijoles", en: "Side Salad / Rice / Beans" }, price: 95.00, desc: { es: "Guarniciones típicas de la hacienda.", en: "Traditional hacienda side portions." } },
+          { id: "guar-aguacate", name: { es: "Guacamole / Aguacate / Plátano", en: "Guacamole / Avocado / Plantain" }, price: 95.00, desc: { es: "Acompañamientos frescos de temporada.", en: "Fresh seasonal side accompaniments." } }
+        ]
+      }
+    ];
+
+    const AMENITIES = [
+      "Terraza / Rooftop",
+      "Música en vivo",
+      "Cócteles y vinos",
+      "Cervezas y café",
+      "Almuerzo y cena",
+      "Opciones vegetarianas",
+      "Familiar y grupos",
+      "Para llevar y entrega",
+      "Estacionamiento"
+    ];
+
+    let currentLang = "es";
+    let activeCategory = "ALL";
+    let searchQuery = "";
+    let cart = [];
+
+    function enterSite(lang) {
+      setLanguage(lang);
+      const splash = document.getElementById("splashScreen");
+      splash.classList.add("hidden");
+      setTimeout(() => splash.style.display = "none", 400);
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+
+      document.querySelectorAll(".lang-btn").forEach((b) => {
+        b.classList.toggle("active", b.textContent.trim().toLowerCase() === lang);
+      });
+
+      const dict = I18N[lang];
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.dataset.i18n;
+        if (dict[key]) el.textContent = dict[key];
+      });
+
+      renderFilters();
+      renderMenu();
+      renderCart();
+      renderSchedule();
+      updateOpenClosedStatus();
+    }
+
+    function renderFilters() {
+      const dict = I18N[currentLang];
+      const filtersEl = document.getElementById("categoryFilters");
+      filtersEl.innerHTML = "";
+
+      const cats = [
+        { key: "ALL", label: dict.allCat },
+        ...MENU_DATA.map((cat) => ({
+          key: cat.catEs,
+          label: currentLang === "es" ? cat.catEs : cat.catEn
+        }))
+      ];
+
+      cats.forEach((c) => {
+        const btn = document.createElement("button");
+        btn.className = `filter-btn ${activeCategory === c.key ? "active" : ""}`;
+        btn.textContent = c.label;
+        btn.onclick = () => {
+          activeCategory = c.key;
+          renderFilters();
+          renderMenu();
+        };
+        filtersEl.appendChild(btn);
+      });
+    }
+
+    function renderMenu() {
+      const dict = I18N[currentLang];
+      const q = searchQuery.toLowerCase().trim();
+      const container = document.getElementById("menuCategoriesContainer");
+      container.innerHTML = "";
+
+      MENU_DATA.forEach((cat) => {
+        const matchCat = activeCategory === "ALL" || cat.catEs === activeCategory;
+        if (!matchCat) return;
+
+        const filteredItems = cat.items.filter((item) => {
+          return (
+            !q ||
+            item.name[currentLang].toLowerCase().includes(q) ||
+            item.desc[currentLang].toLowerCase().includes(q)
+          );
+        });
+
+        if (filteredItems.length === 0) return;
+
+        const catSection = document.createElement("div");
+        catSection.className = "menu-category-section";
+
+        const title = document.createElement("h3");
+        title.className = "category-title";
+        title.textContent = currentLang === "es" ? cat.catEs : cat.catEn;
+        catSection.appendChild(title);
+
+        const listDiv = document.createElement("div");
+        listDiv.className = "menu-items-list";
+
+        filteredItems.forEach((item) => {
+          const row = document.createElement("div");
+          row.className = "menu-item-row";
+
+          const optHtml = item.options
+            ? `<div class="item-options">
+                 <select id="opt-${item.id}">
+                   ${item.options.map((o) => `<option value="${o.price}" data-label="${o.label}">${o.label}</option>`).join("")}
+                 </select>
+               </div>`
+            : "";
+
+          row.innerHTML = `
+            <div>
+              <div class="item-header">
+                <span class="item-name">${item.name[currentLang]}</span>
+                <span class="item-price">L ${item.price.toFixed(2)}</span>
+              </div>
+              <p class="item-desc">${item.desc[currentLang]}</p>
+              ${optHtml}
+            </div>
+            <div class="item-actions">
+              <button class="add-btn" id="add-${item.id}">+ ${dict.addBtn}</button>
+            </div>
+          `;
+          listDiv.appendChild(row);
+          catSection.appendChild(listDiv);
+
+          setTimeout(() => {
+            const btn = document.getElementById(`add-${item.id}`);
+            if (btn) {
+              btn.onclick = () => {
+                const sel = document.getElementById(`opt-${item.id}`);
+                const variant = sel ? sel.options[sel.selectedIndex].getAttribute("data-label") : "";
+                const unitPrice = sel ? Number(sel.value) : item.price;
+                const key = `${item.id}::${variant}`;
+                const existing = cart.find((c) => c.key === key);
+
+                if (existing) {
+                  existing.qty += 1;
+                } else {
+                  cart.push({
+                    key,
+                    titleEs: item.name.es,
+                    title: item.name[currentLang],
+                    variant,
+                    unitPrice,
+                    qty: 1
+                  });
+                }
+                renderCart();
+              };
+            }
+          }, 0);
+        });
+
+        container.appendChild(catSection);
+      });
+    }
+
+    function renderCart() {
+      const totalQty = cart.reduce((acc, i) => acc + i.qty, 0);
+      const totalAmt = cart.reduce((acc, i) => acc + i.unitPrice * i.qty, 0);
+
+      document.getElementById("barSummary").textContent = `${totalQty} ${totalQty === 1 ? "item" : "items"}`;
+      document.getElementById("barTotal").textContent = totalAmt.toFixed(2);
+      document.getElementById("drawerTotal").textContent = totalAmt.toFixed(2);
+
+      const cartItemsContainer = document.getElementById("cartItemsContainer");
+      if (cart.length === 0) {
+        cartItemsContainer.innerHTML = `<p style="color:var(--muted); font-size:0.9rem; text-align:center; padding:20px;">—</p>`;
+        return;
+      }
+
+      cartItemsContainer.innerHTML = "";
+      cart.forEach((item, idx) => {
+        const div = document.createElement("div");
+        div.className = "cart-item";
+        div.innerHTML = `
+          <div>
+            <strong>${item.title}</strong>
+            ${item.variant ? `<div style="font-size:0.78rem; color:var(--muted);">${item.variant}</div>` : ""}
+            <div class="qty-controls">
+              <button class="qty-btn" onclick="updateQty(${idx}, -1)">-</button>
+              <span>${item.qty}</span>
+              <button class="qty-btn" onclick="updateQty(${idx}, 1)">+</button>
+            </div>
+          </div>
+          <div style="font-weight:700; color:var(--gold);">L ${(item.unitPrice * item.qty).toFixed(2)}</div>
+        `;
+        cartItemsContainer.appendChild(div);
+      });
+    }
+
+    window.updateQty = function (idx, delta) {
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      renderCart();
+    };
+
+    function getTegucigalpaParts() {
+      const now = new Date();
+      const parts = new Intl.DateTimeFormat("en-US", {
+        timeZone: "America/Tegucigalpa",
+        weekday: "short",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false
+      }).formatToParts(now);
+
+      const map = {};
+      parts.forEach((p) => { map[p.type] = p.value; });
+
+      const dayIndexMap = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+      const dayIndex = dayIndexMap[map.weekday] ?? now.getDay();
+      const hhmm = `${map.hour}:${map.minute}`;
+      return { dayIndex, hhmm };
+    }
+
+    function renderSchedule() {
+      const { dayIndex } = getTegucigalpaParts();
+      const tableEl = document.getElementById("hoursTable");
+      tableEl.innerHTML = "";
+
+      [1, 2, 3, 4, 5, 6, 0].forEach((dIdx) => {
+        const row = SCHEDULE[dIdx];
+        const div = document.createElement("div");
+        div.className = `hours-row ${dIdx === dayIndex ? "today-row" : ""}`;
+        div.innerHTML = `<span>${row.name[currentLang]}</span><span>${row.label}</span>`;
+        tableEl.appendChild(div);
+      });
+    }
+
+    function updateOpenClosedStatus() {
+      const { dayIndex, hhmm } = getTegucigalpaParts();
+      const todaySch = SCHEDULE[dayIndex];
+      const isOpen = hhmm >= todaySch.open && hhmm <= todaySch.close;
+      const dict = I18N[currentLang];
+      const statusText = isOpen ? dict.openNow : dict.closedNow;
+
+      document.getElementById("currentClockLabel").textContent =
+        `Tegucigalpa • ${todaySch.name[currentLang]} (${todaySch.label}) — ${hhmm}`;
+
+      [document.getElementById("liveStatusBadge"), document.getElementById("panelStatusBadge")].forEach((badge) => {
+        badge.classList.toggle("is-open", isOpen);
+        badge.classList.toggle("is-closed", !isOpen);
+      });
+
+      document.getElementById("liveStatusLabel").textContent = `${statusText} • ${todaySch.label}`;
+      document.getElementById("panelStatusLabel").textContent = statusText;
+    }
+
+    function renderAmenities() {
+      const wrap = document.getElementById("amenitiesChips");
+      wrap.innerHTML = "";
+      AMENITIES.forEach((a) => {
+        const span = document.createElement("span");
+        span.className = "chip";
+        span.textContent = a;
+        wrap.appendChild(span);
+      });
+    }
+
+    document.getElementById("menuSearch").oninput = (e) => {
+      searchQuery = e.target.value;
+      renderMenu();
+    };
+
+    const cartDrawer = document.getElementById("cartDrawer");
+    document.getElementById("openCartBottomBtn").onclick = () => cartDrawer.classList.add("open");
+    document.getElementById("closeCartBtn").onclick = () => cartDrawer.classList.remove("open");
+    cartDrawer.onclick = (e) => {
+      if (e.target === cartDrawer) cartDrawer.classList.remove("open");
+    };
+
+    function getTargetWhatsApp() {
+      const custom = document.getElementById("waNumberInput").value.replace(/\D/g, "");
+      return custom || DEFAULT_WHATSAPP;
+    }
+
+    function openWhatsAppWithMessage(message) {
+      const phone = getTargetWhatsApp();
+      const url = phone
+        ? `https://wa.me/${phone}?text=${encodeURIComponent(message)}`
+        : `https://wa.me/?text=${encodeURIComponent(message)}`;
+      window.open(url, "_blank", "noopener");
+    }
+
+    document.getElementById("sendReservationWaBtn").onclick = () => {
+      const name = document.getElementById("resName").value.trim() || "Cliente";
+      const date = document.getElementById("resDate").value || "Por confirmar";
+      const time = document.getElementById("resTime").value || "Por confirmar";
+      const guests = document.getElementById("resGuests").value || "2";
+      const area = document.getElementById("resArea").value;
+      const notes = document.getElementById("resNotes").value.trim();
+
+      const msg = [
+        "Hola Hacienda Real Honduras (Blvd. Juan Pablo II), deseo hacer una reserva:",
+        `• Nombre: ${name}`,
+        `• Fecha: ${date}`,
+        `• Hora: ${time}`,
+        `• Personas: ${guests}`,
+        `• Área / Ocasión: ${area}`,
+        notes ? `• Notas: ${notes}` : null
+      ]
+        .filter(Boolean)
+        .join("\n");
+
+      openWhatsAppWithMessage(msg);
+    };
+
+    document.getElementById("generalInfoWaLink").onclick = (e) => {
+      e.preventDefault();
+      openWhatsAppWithMessage(
+        "Hola Hacienda Real Honduras (Blvd. Juan Pablo II), me gustaría solicitar información sobre reservaciones, menú y ubicación."
+      );
+    };
+
+    document.getElementById("sendOrderWaBtn").onclick = () => {
+      if (cart.length === 0) return;
+      const notes = document.getElementById("orderNotes").value.trim();
+      const total = cart.reduce((acc, i) => acc + i.unitPrice * i.qty, 0);
+      const lines = cart.map(
+        (i) => `• ${i.qty}x ${i.titleEs}${i.variant ? ` (${i.variant})` : ""} — L ${(i.unitPrice * i.qty).toFixed(2)}`
+      );
+
+      const msg = [
+        "Hola Hacienda Real Honduras, me gustaría consultar / ordenar:",
+        ...lines,
+        `Total estimado: L ${total.toFixed(2)}`,
+        notes ? `Notas: ${notes}` : null
+      ]
+        .filter(Boolean)
+        .join("\n");
+
+      openWhatsAppWithMessage(msg);
+    };
+
+    renderAmenities();
+    setInterval(updateOpenClosedStatus, 30000);
+  </script>
+</body>
+</html>
